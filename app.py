@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 import os
+from aws_cdk import App, Environment
 
-import aws_cdk as cdk
+# Prefer the new "sagar" package, but fall back to old folder name if needed
+try:
+    from sagar.sagar_stack import SagarStack
+except ModuleNotFoundError:
+    from sagar.sagar_stack import SagarStack  # if you kept the old package folder
 
-from saurav.saurav_stack import SauravStack
+app = App()
 
+env = Environment(
+    account=os.getenv("CDK_DEFAULT_ACCOUNT"),
+    region=os.getenv("CDK_DEFAULT_REGION"),
+)
 
-app = cdk.App()
-SauravStack(app, "SauravStack",
+SagarStack(app, "WebHealthStack", env=env
+
     # If you don't specify 'env', this stack will be environment-agnostic.
     # Account/Region-dependent features and context lookups will not work,
     # but a single synthesized template can be deployed anywhere.
@@ -24,5 +33,4 @@ SauravStack(app, "SauravStack",
 
     # For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html
     )
-
 app.synth()
